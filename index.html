@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha Guardiões Digitais - Fase por Fase</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f4f8; color: #333; padding: 20px; margin:0; transition: background 0.5s ease; }
+h1 { text-align: center; color: #0055a5; margin-bottom: 20px; }
+h2 { margin-bottom: 10px; display: flex; align-items: center; }
+h2 img { width: 50px; height: 50px; margin-right: 10px; border-radius:10px;}
+.quiz { display: none; margin-bottom: 30px; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transition: all 0.5s ease, transform 0.3s ease; opacity:0; transform: translateX(50px); }
+.quiz.active { display:block; opacity:1; transform: translateX(0); }
+button { margin-top: 10px; padding: 10px 15px; border: none; border-radius: 10px; background: #0055a5; color: #fff; cursor: pointer; font-size: 14px; transition: transform 0.2s ease;}
+button:hover { background: #003f7f; transform: scale(1.05);}
+.correct { color: green; font-weight: bold; animation: bounce 0.5s; }
+.wrong { color: red; font-weight: bold; animation: shake 0.5s; }
+@keyframes bounce { 0% {transform: scale(1);} 50% {transform: scale(1.3);} 100% {transform: scale(1);} }
+@keyframes shake { 0% {transform: translateX(0);} 25% {transform: translateX(-5px);} 50% {transform: translateX(5px);} 75% {transform: translateX(-5px);} 100% {transform: translateX(0);} }
+.drag-item { padding: 10px 15px; margin: 5px; background: #ffebcc; border-radius: 10px; cursor: grab; display: inline-block; }
+.drop-zone { border: 2px dashed #ff9900; padding: 15px; min-width: 140px; margin: 5px; border-radius: 10px; display: inline-block; vertical-align: top; background: #fff8e6;}
+#score-board { text-align: center; display: none; padding: 25px; background: #d1ffd6; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+#score-board h2 { color: #006400; font-size: 28px; margin-bottom: 10px; }
+#progress-bar { width: 100%; background: #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 20px; height: 20px; }
+#progress { width: 0%; height: 100%; background: #0055a5; transition: width 0.5s ease; }
+.feedback { font-size: 14px; color: #555; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<h1>🎮 Trilha Guardiões Digitais</h1>
+<div id="progress-bar"><div id="progress"></div></div>
+
+<audio id="sound-correct" src="https://freesound.org/data/previews/341/341695_6248726-lq.mp3"></audio>
+<audio id="sound-wrong" src="https://freesound.org/data/previews/64/64475_634166-lq.mp3"></audio>
+
+<!-- QUESTÕES -->
+
+<!-- 1️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice active" id="q1">
+  <h2><img src="https://images.pexels.com/photos/4580147/pexels-photo-4580147.jpeg" alt="Segurança Digital"/>1️⃣ Segurança Digital</h2>
+  <p>Qual é a senha mais segura?</p>
+  <input type="radio" name="q1" value="a"> 123456<br>
+  <input type="radio" name="q1" value="b"> MeuNome2025<br>
+  <input type="radio" name="q1" value="c"> X@7!gL9#<br>
+  <button onclick="checkMC('q1','c')">Responder</button>
+  <p id="result-q1"></p>
+  <p class="feedback">💡 Senhas fortes combinam letras, números e símbolos.</p>
+</div>
+
+<!-- 2️⃣ Verdadeiro/Falso -->
+<div class="quiz true-false" id="q2">
+  <h2><img src="https://images.pexels.com/photos/8301231/pexels-photo-8301231.jpeg" alt="Privacidade Online"/>2️⃣ Privacidade Online</h2>
+  <p>É seguro postar seu endereço completo nas redes sociais?</p>
+  <button onclick="checkTF('q2','false')">Verdadeiro</button>
+  <button onclick="checkTF('q2','true')">Falso</button>
+  <p id="result-q2"></p>
+  <p class="feedback">💡 Nunca compartilhe informações pessoais com desconhecidos.</p>
+</div>
+
+<!-- 3️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q3">
+  <h2><img src="https://images.pexels.com/photos/14347951/pexels-photo-14347951.jpeg" alt="Desinformação"/>3️⃣ Combate à Desinformação</h2>
+  <p>Antes de compartilhar uma notícia, o que você deve fazer?</p>
+  <input type="radio" name="q3" value="a"> Verificar a fonte<br>
+  <input type="radio" name="q3" value="b"> Compartilhar rápido<br>
+  <input type="radio" name="q3" value="c"> Mandar para todos os grupos<br>
+  <button onclick="checkMC('q3','a')">Responder</button>
+  <p id="result-q3"></p>
+  <p class="feedback">💡 Cheque sempre a origem antes de compartilhar informações.</p>
+</div>
+
+<!-- 4️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q4">
+  <h2><img src="https://images.pexels.com/photos/40568/pexels-photo-40568.jpeg" alt="Saúde Mental"/>4️⃣ Saúde Mental Digital</h2>
+  <p>Qual atitude ajuda a manter a mente saudável?</p>
+  <input type="radio" name="q4" value="a"> Jogar sem parar<br>
+  <input type="radio" name="q4" value="b"> Fazer pausas regulares longe das telas<br>
+  <input type="radio" name="q4" value="c"> Comparar-se com outros<br>
+  <button onclick="checkMC('q4','b')">Responder</button>
+  <p id="result-q4"></p>
+  <p class="feedback">💡 Equilibrar tempo de tela com descanso ajuda no bem-estar.</p>
+</div>
+
+<!-- 5️⃣ Verdadeiro/Falso -->
+<div class="quiz true-false" id="q5">
+  <h2><img src="https://images.pexels.com/photos/3184303/pexels-photo-3184303.jpeg" alt="Ética e Respeito"/>5️⃣ Ética e Respeito</h2>
+  <p>Ofender colegas em grupos de mensagens é cyberbullying.</p>
+  <button onclick="checkTF('q5','true')">Verdadeiro</button>
+  <button onclick="checkTF('q5','false')">Falso</button>
+  <p id="result-q5"></p>
+  <p class="feedback">💡 Sempre trate os colegas online com respeito.</p>
+</div>
+
+<!-- 6️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q6">
+  <h2><img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" alt="Cidadania Digital"/>6️⃣ Cidadania Digital</h2>
+  <p>O que significa ser um bom cidadão digital?</p>
+  <input type="radio" name="q6" value="a"> Usar internet só para diversão<br>
+  <input type="radio" name="q6" value="b"> Denunciar conteúdos nocivos<br>
+  <input type="radio" name="q6" value="c"> Baixar aplicativos piratas<br>
+  <button onclick="checkMC('q6','b')">Responder</button>
+  <p id="result-q6"></p>
+  <p class="feedback">💡 Contribua denunciando abusos e respeitando regras.</p>
+</div>
+
+<!-- 7️⃣ Drag & Drop -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha Guardiões Digitais - Fase por Fase</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f4f8; color: #333; padding: 20px; margin:0; transition: background 0.5s ease; }
+h1 { text-align: center; color: #0055a5; margin-bottom: 20px; }
+h2 { margin-bottom: 10px; display: flex; align-items: center; }
+h2 img { width: 50px; height: 50px; margin-right: 10px; border-radius:10px;}
+.quiz { display: none; margin-bottom: 30px; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); transition: all 0.5s ease, transform 0.3s ease; opacity:0; transform: translateX(50px); }
+.quiz.active { display:block; opacity:1; transform: translateX(0); }
+button { margin-top: 10px; padding: 10px 15px; border: none; border-radius: 10px; background: #0055a5; color: #fff; cursor: pointer; font-size: 14px; transition: transform 0.2s ease;}
+button:hover { background: #003f7f; transform: scale(1.05);}
+.correct { color: green; font-weight: bold; animation: bounce 0.5s; }
+.wrong { color: red; font-weight: bold; animation: shake 0.5s; }
+@keyframes bounce { 0% {transform: scale(1);} 50% {transform: scale(1.3);} 100% {transform: scale(1);} }
+@keyframes shake { 0% {transform: translateX(0);} 25% {transform: translateX(-5px);} 50% {transform: translateX(5px);} 75% {transform: translateX(-5px);} 100% {transform: translateX(0);} }
+.drag-item { padding: 10px 15px; margin: 5px; background: #ffebcc; border-radius: 10px; cursor: grab; display: inline-block; }
+.drop-zone { border: 2px dashed #ff9900; padding: 15px; min-width: 140px; margin: 5px; border-radius: 10px; display: inline-block; vertical-align: top; background: #fff8e6;}
+#score-board { text-align: center; display: none; padding: 25px; background: #d1ffd6; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);}
+#score-board h2 { color: #006400; font-size: 28px; margin-bottom: 10px; }
+#progress-bar { width: 100%; background: #ddd; border-radius: 10px; overflow: hidden; margin-bottom: 20px; height: 20px; }
+#progress { width: 0%; height: 100%; background: #0055a5; transition: width 0.5s ease; }
+.feedback { font-size: 14px; color: #555; margin-top: 5px; }
+</style>
+</head>
+<body>
+
+<h1>🎮 Trilha Guardiões Digitais</h1>
+<div id="progress-bar"><div id="progress"></div></div>
+
+<audio id="sound-correct" src="https://freesound.org/data/previews/341/341695_6248726-lq.mp3"></audio>
+<audio id="sound-wrong" src="https://freesound.org/data/previews/64/64475_634166-lq.mp3"></audio>
+
+<!-- 1️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q1">
+  <h2><img src="https://images.pexels.com/photos/4580147/pexels-photo-4580147.jpeg" alt="Segurança Digital"/>1️⃣ Segurança Digital</h2>
+  <p>Qual é a senha mais segura?</p>
+  <input type="radio" name="q1" value="a"> 123456<br>
+  <input type="radio" name="q1" value="b"> MeuNome2025<br>
+  <input type="radio" name="q1" value="c"> X@7!gL9#<br>
+  <button onclick="checkMC('q1','c')">Responder</button>
+  <p id="result-q1"></p>
+  <p class="feedback">💡 Senhas fortes combinam letras, números e símbolos.</p>
+</div>
+
+<!-- 2️⃣ Verdadeiro/Falso -->
+<div class="quiz true-false" id="q2">
+  <h2><img src="https://images.pexels.com/photos/8301231/pexels-photo-8301231.jpeg" alt="Privacidade Online"/>2️⃣ Privacidade Online</h2>
+  <p>É seguro postar seu endereço completo nas redes sociais?</p>
+  <button onclick="checkTF('q2','false')">Verdadeiro</button>
+  <button onclick="checkTF('q2','true')">Falso</button>
+  <p id="result-q2"></p>
+  <p class="feedback">💡 Nunca compartilhe informações pessoais com desconhecidos.</p>
+</div>
+
+<!-- 3️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q3">
+  <h2><img src="https://images.pexels.com/photos/14347951/pexels-photo-14347951.jpeg" alt="Desinformação"/>3️⃣ Combate à Desinformação</h2>
+  <p>Antes de compartilhar uma notícia, o que você deve fazer?</p>
+  <input type="radio" name="q3" value="a"> Verificar a fonte<br>
+  <input type="radio" name="q3" value="b"> Compartilhar rápido<br>
+  <input type="radio" name="q3" value="c"> Mandar para todos os grupos<br>
+  <button onclick="checkMC('q3','a')">Responder</button>
+  <p id="result-q3"></p>
+  <p class="feedback">💡 Cheque sempre a origem antes de compartilhar informações.</p>
+</div>
+
+<!-- 4️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q4">
+  <h2><img src="https://images.pexels.com/photos/40568/pexels-photo-40568.jpeg" alt="Saúde Mental"/>4️⃣ Saúde Mental Digital</h2>
+  <p>Qual atitude ajuda a manter a mente saudável?</p>
+  <input type="radio" name="q4" value="a"> Jogar sem parar<br>
+  <input type="radio" name="q4" value="b"> Fazer pausas regulares longe das telas<br>
+  <input type="radio" name="q4" value="c"> Comparar-se com outros<br>
+  <button onclick="checkMC('q4','b')">Responder</button>
+  <p id="result-q4"></p>
+  <p class="feedback">💡 Equilibrar tempo de tela com descanso ajuda no bem-estar.</p>
+</div>
+
+<!-- 5️⃣ Verdadeiro/Falso -->
+<div class="quiz true-false" id="q5">
+  <h2><img src="https://images.pexels.com/photos/3184303/pexels-photo-3184303.jpeg" alt="Ética e Respeito"/>5️⃣ Ética e Respeito</h2>
+  <p>Ofender colegas em grupos de mensagens é cyberbullying.</p>
+  <button onclick="checkTF('q5','true')">Verdadeiro</button>
+  <button onclick="checkTF('q5','false')">Falso</button>
+  <p id="result-q5"></p>
+  <p class="feedback">💡 Sempre trate os colegas online com respeito.</p>
+</div>
+
+<!-- 6️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q6">
+  <h2><img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" alt="Cidadania Digital"/>6️⃣ Cidadania Digital</h2>
+  <p>O que significa ser um bom cidadão digital?</p>
+  <input type="radio" name="q6" value="a"> Usar internet só para diversão<br>
+  <input type="radio" name="q6" value="b"> Denunciar conteúdos nocivos<br>
+  <input type="radio" name="q6" value="c"> Baixar aplicativos piratas<br>
+  <button onclick="checkMC('q6','b')">Responder</button>
+  <p id="result-q6"></p>
+  <p class="feedback">💡 Contribua denunciando abusos e respeitando regras.</p>
+</div>
+
+<!-- 7️⃣ Drag & Drop -->
+<div class="quiz drag-drop" id="q7">
+  <h2><img src="https://images.pexels.com/photos/5473942/pexels-photo-5473942.jpeg" alt="Proteção de Dados"/>7️⃣ Proteção de Dados</h2>
+  <p>Arraste para a coluna correta:</p>
+  <div>
+    <div class="drag-item" draggable="true" id="nome">Nome completo</div>
+    <div class="drag-item" draggable="true" id="rg">RG</div>
+    <div class="drag-item" draggable="true" id="idade">Idade</div>
+  </div>
+  <div style="margin-top:10px;">
+    <div class="drop-zone" id="pessoal">Pessoal</div>
+    <div class="drop-zone" id="sensivel">Sensível</div>
+  </div>
+  <button onclick="checkDrag()">Responder</button>
+  <p id="result-q7"></p>
+  <p class="feedback">💡 Dados sensíveis, como RG, precisam de cuidado especial na internet.</p>
+</div>
+
+<!-- 8️⃣ Múltipla escolha -->
+<div class="quiz multiple-choice" id="q8">
+  <h2><img src="https://images.pexels.com/photos/414886/pexels-photo-414886.jpeg" alt="Tempo Consciente"/>8️⃣ Tempo de Uso Consciente</h2>
+  <p>Se você passa 6 horas por dia em jogos online, o que deveria fazer?</p>
+  <input type="radio" name="q8" value="a"> Nada<br>
+  <input type="radio" name="q8" value="b"> Reduzir o tempo e equilibrar com offline<br>
+  <input type="radio" name="q8" value="c"> Jogar mais ainda<br>
+  <button onclick="checkMC('q8','b')">Responder</button>
+  <p id="result-q8"></p>
+  <p class="feedback">💡 Equilibre atividades digitais e offline para saúde e aprendizado.</p>
+</div>
+
+<!-- 9️⃣ Verdadeiro/Falso -->
+<div class="quiz true-false" id="q9">
+  <h2><img src="https://images.pexels.com/photos/3184323/pexels-photo-3184323.jpeg" alt="Colaboração"/>9️⃣ Colaboração e Aprendizagem</h2>
+  <p>Aprender em grupo online ajuda a entender melhor os conteúdos.</p>
+  <button onclick="checkTF('q9','true')">Verdadeiro</button>
+  <button onclick="checkTF('q9','false')">Falso</button>
+  <p id="result-q9"></p>
+  <p class="feedback">💡 Trabalhar em grupo estimula aprendizado colaborativo e pensamento crítico.</p>
+</div>
+
+<!-- PLACAR FINAL -->
+<div id="score-board">
+  <h2>🏆 Resultado Final</h2>
+  <p id="score-message"></p>
+  <button onclick="restartGame()">🔄 Jogar Novamente</button>
+</div>
+
+<script>
+let current = 1;
+let total = 9;
+let score = 0;
+let mistakes = 0;
+
+// Mapeamento de respostas corretas para perguntas Verdadeiro/Falso (TF)
+// Q2: false (Não é seguro postar endereço)
+// Q5: true (Ofender colegas É cyberbullying)
+// Q9: true (Aprender em grupo ajuda)
+const correctTF = { q2:'true', q5:'true', q9:'true' };
+
+// 1. Funções de Controle e Interface
+// ---------------------------------------------------------------------
+
+/**
+ * Exibe a pergunta atual e esconde as demais.
+ * Atualiza a barra de progresso.
+ */
+function showCurrent() {
+  for(let i=1;i<=total;i++){
+    let q = document.getElementById('q'+i);
+    if (q) {
+      q.classList.toggle('active', i===current);
+    }
+  }
+  // O progresso é calculado com base nas questões concluídas (current-1)
+  document.getElementById('progress').style.width = ((current-1)/total*100) + '%';
+}
+showCurrent(); // Inicia o quiz mostrando a primeira questão.
+
+/**
+ * Toca o som de acerto ou erro.
+ */
+function playSound(correct){
+  let sound = correct ? document.getElementById('sound-correct') : document.getElementById('sound-wrong');
+  if (sound) {
+    sound.currentTime = 0;
+    sound.play().catch(e => console.log("Erro ao tocar áudio:", e));
+  }
+}
+
+
+// 2. Funções de Verificação de Resposta
+// ---------------------------------------------------------------------
+
+/**
+ * Verifica a resposta para questões de Múltipla Escolha (MC).
+ */
+function checkMC(qid, correct){
+  const radios = document.getElementsByName(qid);
+  let selected = '';
+  for(let r of radios){ if(r.checked) selected = r.value; }
+  const result = document.getElementById('result-'+qid);
+
+  if (selected === '') {
+    result.innerHTML = 'Selecione uma opção!';
+    result.className = 'wrong';
+    return; 
+  }
+ 
+  const isCorrect = (selected === correct);
+  processAnswer(isCorrect, result);
+}
+
+/**
+ * Verifica a resposta para questões Verdadeiro/Falso (TF).
+ */
+function checkTF(qid, selected){
+  const result = document.getElementById('result-'+qid);
+  const correct = correctTF[qid];
+
+  if (correct === undefined) {
+    console.error('Resposta correta não definida para o ID:', qid);
+    return;
+  }
+
+  const isCorrect = (selected === correct);
+  processAnswer(isCorrect, result);
+}
+
+/**
+ * Verifica a resposta para a questão de Arrastar e Soltar (Drag & Drop) (q7).
+ */
+function checkDrag(){
+  const result = document.getElementById('result-q7');
+ 
+  // Critério de correção: 'nome' e 'idade' em Pessoal; 'rg' em Sensível.
+  const correto = (document.getElementById('pessoal').contains(document.getElementById('nome')) &&
+                   document.getElementById('pessoal').contains(document.getElementById('idade')) &&
+                   document.getElementById('sensivel').contains(document.getElementById('rg')));
+ 
+  processAnswer(correto, result);
+}
+
+/**
+ * Processa o resultado da resposta, atualiza a pontuação e avança.
+ */
+function processAnswer(isCorrect, resultElement) {
+  playSound(isCorrect);
+
+  if(isCorrect){
+    resultElement.innerHTML='✅ Correto!';
+    resultElement.className='correct';
+    score++;
+  } else {
+    resultElement.innerHTML='❌ Errou!';
+    resultElement.className='wrong';
+    mistakes++;
+  }
+
+  current++;
+  if(current > total){
+    showScore();
+    return;
+  }
+  setTimeout(showCurrent, 1000);
+}
+
+
+// 3. Funções de Drag and Drop (q7)
+// ---------------------------------------------------------------------
+
+// Configuração para Drag & Drop:
+let dragItems = document.querySelectorAll('.drag-item');
+let dropZones = document.querySelectorAll('.drop-zone');
+
+dragItems.forEach(item => { 
+  item.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', e.target.id); }); 
+});
+
+dropZones.forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+ 
+  zone.addEventListener('drop', e => { 
+    e.preventDefault();
+    let id = e.dataTransfer.getData('text/plain'); 
+    let draggedElement = document.getElementById(id);
+    if (draggedElement && draggedElement.classList.contains('drag-item')) {
+      zone.appendChild(draggedElement);
+    }
+  });
+});
+
+
+// 4. Funções de Placar e Reinício
+// ---------------------------------------------------------------------
+
+/**
+ * Exibe o placar final e a mensagem personalizada.
+ */
+function showScore(){
+  for(let i=1;i<=total;i++){
+    let q = document.getElementById('q'+i);
+    if (q) q.classList.remove('active');
+  }
+  document.getElementById('score-board').style.display='block';
+ 
+  // Mensagem personalizada
+  let message = '';
+  if(mistakes === 0){
+    message = '🎉 Parabéns! Você é um Guardião Digital!';
+  } else if(mistakes <= 2){
+    message = '🌟 Excelente desempenho!';
+  } else if(mistakes <= 4){
+    message = '👍 Você foi bem!';
+  } else {
+    message = '💡 Você pode melhorar! Revise os tópicos de segurança.';
+  }
+ 
+  document.getElementById('score-message').innerText = 
+    `✅ Acertos: ${score}\n❌ Erros: ${mistakes}\n\n${message}`;
+  document.getElementById('progress').style.width='100%';
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/**
+ * Reinicia o jogo, zerando o placar e voltando à primeira questão.
+ */
+function restartGame(){
+  score = 0;
+  mistakes = 0;
+  current = 1;
+  document.getElementById('score-board').style.display = 'none';
+ 
+  // 1. Limpa os resultados e desmarca as opções de rádio
+  for(let i=1;i<=total;i++){
+    const res = document.getElementById('result-q'+i);
+    if(res) { res.innerHTML=''; res.className=''; }
+    const radios = document.getElementsByName('q'+i);
+    if(radios.length > 0) { for(let r of radios) r.checked = false; }
+  }
+ 
+  // 2. RESET DO DRAG & DROP (Q7)
+  // Seleciona o div que contém os itens arrastáveis originalmente.
+  const dragContainerOriginal = document.querySelector('#q7 > div:nth-child(3)');
+ 
+  if (dragContainerOriginal) {
+    // Move os itens de volta para o contêiner original
+    dragContainerOriginal.prepend(document.getElementById('rg'));
+    dragContainerOriginal.prepend(document.getElementById('idade'));
+    dragContainerOriginal.prepend(document.getElementById('nome'));
+    
+    // Limpa as zonas de drop (elas devem estar vazias)
+    document.getElementById('pessoal').innerHTML = '';
+    document.getElementById('sensivel').innerHTML = '';
+  } else {
+    console.error("Contêiner de arrastar e soltar não encontrado.");
+  }
+
+  // 3. Inicia o quiz
+  showCurrent();
+}
+</script>
+</body>
+</html>
+
+
+
+
+
